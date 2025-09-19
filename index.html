@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priceless Memecoin - The Ultimate Crypto Treasure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #f7b61e;
+            --secondary: #e09d01;
+            --accent: #ffd700;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            background-image: url(PRICELESS\ \(5\).png);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-image: url(priceless);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 5px;
+            height: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 1s ease-in;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        .btn-social {
+            background: var(--primary);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-buy {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: var(--dark);
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+        
+        .contract-address {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            display: inline-block;
+            font-family: monospace;
+            word-break: break-all;
+            max-width: 90%;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-frame {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .chart-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .community {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+        
+        .community .section-title {
+            color: white;
+        }
+        
+        .community-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .buy-section {
+            background: var(--light);
+            text-align: center;
+        }
+        
+        .buy-cta {
+            margin-bottom: 3rem;
+        }
+        
+        .buy-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .buy-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .buy-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .features, .buy-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-frame {
+                height: 400px;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chart-frame {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <div class="logo-img">
+                        <img width="30" height="30" src="logo.png">
+                    </div>
+                    <div class="logo-text">Priceless</div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#chart">Chart</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#buy">How to Buy</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hero">
+                <h1>The Priceless Experience</h1>
+                <p>CZ's vision. BNB's Future. Priceless CTO</p>
+                <div>
+                    <a href="#buy" class="btn btn-buy pulse">Buy Now</a>
+                    <a href="#chart" class="btn btn-outline">View Chart</a>
+                </div>
+                
+                <div class="contract-address">
+                    Contract: 0x7d03759e5b41e36899833cb2e008455d69a24444
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title"></h2>
+            <p> </p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>True Value</h3>
+                    <p>Priceless isn't just a name - it's our philosophy. The Future.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Secure & Safe</h3>
+                    <p>Our contract is fully audited and rug-proof. Your investments are protected with us.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Community</h3>
+                    <p>Join thousands of members worldwide in our mission to make crypto fun and accessible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="chart">
+        <div class="container">
+            <h2 class="section-title">Live Price Chart</h2>
+            <div class="chart-container">
+                <iframe class="chart-frame" src="https://dexscreener.com/bsc/0x3dc2878f9f60476dbbb18af7531fbe1a603c8dc0?embed=1&info=0&theme=light"></iframe>
+                <p class="chart-note">Live chart powered by DexScreener. If the chart doesn't load, <a href="https://dexscreener.com/bsc/0x3dc2878f9f60476dbbb18af7531fbe1a603c8dc0" target="_blank">click here to view it directly</a>.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="community" class="community">
+        <div class="container">
+            <h2 class="section-title">Join Our Community</h2>
+            <div class="community-content">
+                <p>Be part of our growing community! Join the conversation, get the latest updates, and connect with other Priceless holders.</p>
+                
+                <div class="social-buttons">
+                    <a href="https://t.me/pricelessbsc" class="btn btn-social" target="_blank">
+                        <i class="fab fa-telegram"></i> Telegram
+                    </a>
+                    <a href="https://x.com/Pricelessonbsc" class="btn btn-social" target="_blank">
+                        <i class="fab fa-twitter"></i> Twitter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="buy" class="buy-section">
+        <div class="container">
+            <h2 class="section-title">How to Buy</h2>
+            
+            <div class="buy-cta">
+                <h3>Ready to join the Priceless revolution?</h3>
+                <p>Click the button below to buy directly on PancakeSwap</p>
+                <a href="https://pancakeswap.finance/swap?chain=bsc&chainOut=bsc&inputCurrency=BNB&outputCurrency=0x7d03759E5B41E36899833cb2E008455d69A24444&exactAmount=2&exactField=INPUT" class="btn btn-buy pulse" target="_blank">
+                    <i class="fas fa-shopping-cart"></i> Buy on PancakeSwap
+                </a>
+            </div>
+            
+            <div class="buy-steps">
+                <div class="buy-card">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Step 1: Get a Wallet</h3>
+                    <p>Download MetaMask or Trust Wallet and set up your account.</p>
+                </div>
+                
+                <div class="buy-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Step 2: Get Some BNB</h3>
+                    <p>Purchase BNB from any exchange and send it to your wallet.</p>
+                </div>
+                
+                <div class="buy-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Step 3: Connect to PancakeSwap</h3>
+                    <p>Go to PancakeSwap, connect your wallet, and swap BNB for Priceless.</p>
+                </div>
+                
+                <div class="buy-card">
+                    <i class="fas fa-coins"></i>
+                    <h3>Step 4: Hold and Enjoy</h3>
+                    <p>Sit back, enjoy the ride, and watch your Priceless tokens grow!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <div class="logo-img">P</div>
+                        <div class="logo-text">Priceless</div>
+                    </div>
+                    <p>The token that's truly priceless - where value meets CZ's Vision.</p>
+                </div>
+                
+                <div>
+                    <h3>Contract Address</h3>
+                    <p style="font-family: monospace; word-break: break-all;">0x7d03759e5b41e36899833cb2e008455d69a24444</p>
+                </div>
+                
+                <div>
+                    <h3>Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#about" style="color: white; text-decoration: none;">About</a></li>
+                        <li><a href="#chart" style="color: white; text-decoration: none;">Chart</a></li>
+                        <li><a href="#community" style="color: white; text-decoration: none;">Community</a></li>
+                        <li><a href="#buy" style="color: white; text-decoration: none;">How to Buy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://t.me/pricelessbsc" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://x.com/Pricelessonbsc" target="_blank"><i class="fab fa-twitter"></i></a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 Priceless Memecoin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for section titles
+        document.addEventListener('DOMContentLoaded', function() {
+            const sectionTitles = document.querySelectorAll('.section-title');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 1s ease-in forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            sectionTitles.forEach(title => {
+                title.style.opacity = 0;
+                observer.observe(title);
+            });
+            
+            // Handle chart iframe loading
+            const chartIframe = document.querySelector('.chart-frame');
+            if (chartIframe) {
+                chartIframe.onload = function() {
+                    console.log('Chart loaded successfully');
+                };
+                
+                chartIframe.onerror = function() {
+                    console.log('Error loading chart');
+                    document.querySelector('.chart-note').innerHTML = 
+                        'Unable to load live chart. <a href="https://dexscreener.com/bsc/0x3dc2878f9f60476dbbb18af7531fbe1a603c8dc0" target="_blank">Click here to view it directly on DexScreener</a>.';
+                };
+            }
+        });
+    </script>
+</body>
+</html>
